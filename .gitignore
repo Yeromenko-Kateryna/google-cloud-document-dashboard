@@ -216,3 +216,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local cloud credentials / configs
+.gcloud/
+application_default_credentials.json
+
+# Local Streamlit config
+.streamlit/

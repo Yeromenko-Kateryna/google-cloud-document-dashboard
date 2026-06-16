@@ -1,0 +1,37 @@
+[
+  {
+    "filename": "annual_report_2025.pdf",
+    "date": "2026-06-16T12:00:00Z",
+    "tags": ["finance", "annual", "report", "pdf", "mocked-ocr"],
+    "word_count": 845,
+    "processed_at": "2026-06-16T12:05:00Z"
+  },
+  {
+    "filename": "pipeline_overview.txt",
+    "date": "2026-06-16T13:10:00Z",
+    "tags": ["cloud", "serverless", "pipeline", "gcloud"],
+    "word_count": 142,
+    "processed_at": "2026-06-16T13:11:00Z"
+  },
+  {
+    "filename": "api_specifications.md",
+    "date": "2026-06-16T14:15:00Z",
+    "tags": ["api", "spec", "markdown", "developer"],
+    "word_count": 512,
+    "processed_at": "2026-06-16T14:16:00Z"
+  },
+  {
+    "filename": "product_roadmap_q3.txt",
+    "date": "2026-06-16T15:20:00Z",
+    "tags": ["roadmap", "product", "planning", "q3"],
+    "word_count": 320,
+    "processed_at": "2026-06-16T15:21:00Z"
+  },
+  {
+    "filename": "billing_invoice_june.png",
+    "date": "2026-06-16T16:00:00Z",
+    "tags": ["billing", "invoice", "png", "mocked-ocr"],
+    "word_count": 78,
+    "processed_at": "2026-06-16T16:01:00Z"
+  }
+]
