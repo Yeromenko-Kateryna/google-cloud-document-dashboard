@@ -1,358 +1,114 @@
-\# DocuStream - Serverless Document Processing Dashboard
+# 🚀 DocuStream – Serverless Document Processing Dashboard
 
+![Dashboard](docs/screenshots/dashboard.png)
 
+A cloud-native document processing dashboard built with **Google Cloud Platform**, **BigQuery**, **Python**, and **Streamlit**.
 
-\## Project Overview
+---
 
+## 📌 Project Overview
 
+DocuStream demonstrates a serverless document-processing workflow where metadata is collected, stored, analyzed, and visualized through Google Cloud services.
 
-DocuStream is a cloud-native document processing dashboard built with Python, Streamlit, and Google BigQuery.
+### Features
 
+* 📄 Process document metadata
+* 🔎 Search documents by filename
+* 🏷️ Filter documents by tags
+* 📊 Analyze processing statistics
+* ☁️ Read data directly from BigQuery
+* ⚡ Display near real-time dashboard metrics
 
+---
 
-The project demonstrates how document metadata can be collected, stored, analyzed, and visualized using a serverless architecture on Google Cloud Platform.
-
-
-
-The dashboard allows users to:
-
-
-
-\* View processed documents
-
-\* Search documents by filename
-
-\* Filter documents by tags
-
-\* Analyze document statistics
-
-\* Display processing metrics in real time
-
-\* Read data directly from Google BigQuery
-
-
-
-\---
-
-
-
-\## Architecture
-
-
+## 🏗️ Architecture
 
 ```text
-
 User Upload
-
-&#x20;     ↓
-
+     │
+     ▼
 Cloud Storage
-
-&#x20;     ↓
-
+     │
+     ▼
 Cloud Function
-
-&#x20;     ↓
-
+     │
+     ▼
 OCR / AI Processing
-
-&#x20;     ↓
-
+     │
+     ▼
 BigQuery
-
-&#x20;     ↓
-
+     │
+     ▼
 Streamlit Dashboard
-
 ```
 
+---
 
+## 🛠️ Tech Stack
 
-Current implementation uses mock document metadata loaded into BigQuery for demonstration purposes.
+| Category        | Technologies          |
+| --------------- | --------------------- |
+| Language        | Python                |
+| Dashboard       | Streamlit             |
+| Database        | BigQuery              |
+| Cloud           | Google Cloud Platform |
+| Data Processing | Pandas                |
+| Version Control | Git & GitHub          |
 
+---
 
+## 📊 Dashboard Preview
 
-\---
+The dashboard displays:
 
+* Total processed files
+* Total word count
+* Average document length
+* Top category tags
+* Search and filtering functionality
 
+---
 
-\## Tech Stack
+## 🚀 How To Run
 
-
-
-\### Backend
-
-
-
-\* Python 3
-
-\* Pandas
-
-
-
-\### Cloud
-
-
-
-\* Google Cloud Platform
-
-\* Google BigQuery
-
-\* Google Cloud CLI
-
-
-
-\### Frontend
-
-
-
-\* Streamlit
-
-
-
-\### Data
-
-
-
-\* JSON
-
-\* BigQuery Tables
-
-
-
-\---
-
-
-
-\## Features
-
-
-
-\### ETL Pipeline
-
-
-
-A Python ETL script loads metadata from JSON into Google BigQuery.
-
-
-
-```text
-
-mock\_metadata.json
-
-&#x20;     ↓
-
-load\_mock\_to\_bigquery.py
-
-&#x20;     ↓
-
-BigQuery
-
-```
-
-
-
-\### Dashboard
-
-
-
-\* Interactive metrics
-
-\* Document registry
-
-\* Tag filtering
-
-\* Filename search
-
-\* Word count filtering
-
-\* BigQuery integration
-
-
-
-\---
-
-
-
-\## Project Structure
-
-
-
-```text
-
-google-cloud-serverless-app
-
-
-
-├── dashboard/
-
-│   └── app.py
-
-│
-
-├── scripts/
-
-│   └── load\_mock\_to\_bigquery.py
-
-│
-
-├── processor/
-
-│
-
-├── bigquery/
-
-│
-
-├── mock\_metadata.json
-
-│
-
-├── README.md
-
-│
-
-└── deploy.sh
-
-```
-
-
-
-\---
-
-
-
-\## How To Run
-
-
-
-\### 1. Create Virtual Environment
-
-
+### Clone repository
 
 ```bash
-
-python -m venv venv
-
+git clone https://github.com/Yeromenko-Kateryna/google-cloud-document-dashboard.git
 ```
 
-
-
-\### 2. Activate Environment
-
-
+### Install dependencies
 
 ```bash
-
-venv\\Scripts\\activate
-
-```
-
-
-
-\### 3. Install Dependencies
-
-
-
-```bash
-
 pip install -r dashboard/requirements.txt
-
 ```
 
-
-
-\### 4. Authenticate Google Cloud
-
-
+### Authenticate Google Cloud
 
 ```bash
-
 gcloud auth application-default login
-
 ```
 
-
-
-\### 5. Load Data Into BigQuery
-
-
+### Run dashboard
 
 ```bash
-
-python scripts/load\_mock\_to\_bigquery.py
-
-```
-
-
-
-\### 6. Start Dashboard
-
-
-
-```bash
-
 streamlit run dashboard/app.py
-
 ```
 
+---
 
+## 📈 Future Improvements
 
-\---
+* OCR integration with Document AI
+* Cloud Storage triggers
+* Cloud Functions automation
+* AI-powered document classification
+* Production deployment on Cloud Run
 
+---
 
-
-\## Screenshots
-
-
-
-Dashboard screenshot:
-
-
-
-```text
-
-docs/screenshots/dashboard.png
-
-```
-
-
-
-\---
-
-
-
-\## Future Improvements
-
-
-
-\* Cloud Storage integration
-
-\* OCR processing pipeline
-
-\* Cloud Functions automation
-
-\* AI document classification
-
-\* Real-time event processing
-
-\* BigQuery analytics reports
-
-
-
-\---
-
-
-
-\## Author
-
-
+## 👩‍💻 Author
 
 Kateryna Yeromenko
 
-
-
-Google Cloud • Python • QA Automation • Data Analytics
-
-
-
+Computer Science Graduate | QA Automation & Cloud Technologies
