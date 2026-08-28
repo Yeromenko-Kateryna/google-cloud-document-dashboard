@@ -5,12 +5,17 @@ from google.cloud import bigquery
 from google.api_core.exceptions import Conflict
 
 # Configurations
-PROJECT_ID = "gen-lang-client-0906575824"
-DATASET_NAME = "document_pipeline"
-TABLE_NAME = "metadata"
-REGION = "us-central1"
+PROJECT_ID = os.environ.get("PROJECT_ID")
+DATASET_NAME = os.environ.get("BQ_DATASET", "document_pipeline")
+TABLE_NAME = os.environ.get("BQ_TABLE", "metadata")
+REGION = os.environ.get("REGION", "us-central1")
 
 def main():
+    if not PROJECT_ID:
+        print("Error: PROJECT_ID environment variable must be set.")
+        print("For example: export PROJECT_ID=your-gcp-project-id")
+        sys.exit(1)
+
     print(f"=== BigQuery Initializer & Data Loader ===")
     print(f"Target Project ID: {PROJECT_ID}")
     print(f"Target Dataset:    {DATASET_NAME}")

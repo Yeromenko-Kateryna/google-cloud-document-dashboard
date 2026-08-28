@@ -3,7 +3,7 @@ import os
 from google.cloud import bigquery
 
 
-PROJECT_ID = os.environ.get("PROJECT_ID", "gen-lang-client-0906575824")
+PROJECT_ID = os.environ.get("PROJECT_ID")
 DATASET_NAME = "document_pipeline"
 TABLE_NAME = "metadata"
 MOCK_FILE = "mock_metadata.json"
@@ -11,12 +11,15 @@ MOCK_FILE = "mock_metadata.json"
 
 def normalize_tags(tags):
     if tags is None:
-        return ""
+        return []
 
     if isinstance(tags, list):
-        return ", ".join(str(tag).strip() for tag in tags if str(tag).strip())
+        return [str(tag).strip() for tag in tags if str(tag).strip()]
 
-    return str(tags)
+    if isinstance(tags, str):
+        return [tag.strip() for tag in tags.split(",") if tag.strip()]
+
+    return [str(tags).strip()] if str(tags).strip() else []
 
 
 def normalize_row(item):
@@ -30,6 +33,12 @@ def normalize_row(item):
 
 
 def main():
+    if not PROJECT_ID:
+        raise EnvironmentError(
+            "PROJECT_ID must be set. For example: "
+            "export PROJECT_ID=your-gcp-project-id"
+        )
+
     if not os.path.exists(MOCK_FILE):
         raise FileNotFoundError(f"File not found: {MOCK_FILE}")
 
@@ -46,7 +55,7 @@ def main():
         schema=[
             bigquery.SchemaField("filename", "STRING"),
             bigquery.SchemaField("date", "TIMESTAMP"),
-            bigquery.SchemaField("tags", "STRING"),
+            bigquery.SchemaField("tags", "STRING", mode="REPEATED"),
             bigquery.SchemaField("word_count", "INTEGER"),
             bigquery.SchemaField("processed_at", "TIMESTAMP"),
         ],

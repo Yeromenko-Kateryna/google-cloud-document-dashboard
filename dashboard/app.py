@@ -11,7 +11,7 @@ except ImportError:
 
 
 st.set_page_config(
-    page_title="DocuStream - Serverless Document Processing Dashboard",
+    page_title="DocuStream - Document Metadata Dashboard",
     page_icon="⚡",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -258,20 +258,20 @@ df, data_source, error_message = load_data()
 st.markdown("""
     <div class="header-container">
         <h1 class="header-title">⚡ DocuStream</h1>
-        <p class="header-subtitle">Serverless Event-Driven Document Processing Pipeline Dashboard</p>
+        <p class="header-subtitle">Document Metadata Dashboard</p>
     </div>
 """, unsafe_allow_html=True)
 
 st.sidebar.markdown("### 📊 Data Connection")
 
 if "BigQuery" in data_source:
-    st.sidebar.success(f"🟢 Connected: {data_source}")
-    st.sidebar.caption("Pipeline telemetry is actively streaming live from BigQuery.")
+    st.sidebar.success(f"Data source: {data_source}")
+    st.sidebar.caption("Loaded from BigQuery.")
 else:
-    st.sidebar.warning(f"⚠️ Mode: {data_source}")
+    st.sidebar.warning(f"Data source: {data_source}")
     if error_message:
         st.sidebar.error(f"Details:\n{error_message}")
-    st.sidebar.caption("Loading simulated metrics from local json file.")
+    st.sidebar.caption("Loaded from local mock metadata.")
 
 st.sidebar.markdown("---")
 st.sidebar.markdown("### 🔍 Filter Documents")
@@ -346,7 +346,7 @@ with m_col2:
 with m_col3:
     st.markdown(f"""
         <div class="metric-card">
-            <div class="metric-label">Average Length</div>
+            <div class="metric-label">Average Word Count</div>
             <div class="metric-value">{avg_words} words</div>
         </div>
     """, unsafe_allow_html=True)
@@ -354,7 +354,7 @@ with m_col3:
 with m_col4:
     st.markdown(f"""
         <div class="metric-card">
-            <div class="metric-label">Top Category Tag</div>
+            <div class="metric-label">Most Frequent Tag</div>
             <div class="metric-value metric-value-accent">{most_active_tag}</div>
         </div>
     """, unsafe_allow_html=True)
@@ -384,6 +384,6 @@ else:
 
 st.markdown("""
     <div class="footer">
-        DocuStream Serverless Document Pipeline &copy; 2026. Built with Streamlit, Flask, and Google Cloud Platform.
+        DocuStream Document Metadata Dashboard &copy; 2026. Built with Streamlit, Flask, and Google Cloud Platform.
     </div>
 """, unsafe_allow_html=True)
